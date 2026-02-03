@@ -1,0 +1,66 @@
+---
+import Hero from '../components/Hero.astro';
+import ServiceGrid from '../components/ServiceGrid.astro';
+import ChatBubble from '../components/ChatBubble.astro';
+
+// Using the researched "Professional" vibe data instead of the Sci-Fi placeholder
+const services = [
+  {
+    title: "Standard Cleaning",
+    price: "$120",
+    description: "Perfect for maintaining a tidy home. Weekly or bi-weekly visits.",
+    icon: "🧹"
+  },
+  {
+    title: "Deep Cleaning",
+    price: "$250",
+    description: "Thorough top-to-bottom clean. Ideal for spring cleaning.",
+    icon: "✨"
+  },
+  {
+    title: "Move In/Out",
+    price: "$350",
+    description: "Empty home cleaning to ensure you get your security deposit back.",
+    icon: "🏠"
+  }
+];
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>ProClean Services | Trusted & Professional</title>
+	</head>
+	<body class="bg-gray-50 text-gray-900 font-sans antialiased">
+    
+    <main>
+      <Hero 
+        title="Professional Cleaning for Your Home"
+        subtitle="Experience the best quality service with our 5-star certified professionals. 100% Satisfaction guaranteed."
+        ctaText="Book a Clean"
+        ctaLink="#book"
+      />
+      
+      <div id="services">
+        <ServiceGrid 
+          title="Our Services" 
+          subtitle="Simple pricing, no hidden fees."
+          services={services} 
+        />
+      </div>
+    </main>
+
+    <ChatBubble 
+      initialMessage="Hello. I am your VALIS assistant. How may I facilitate your service request?" 
+    />
+    
+    <footer class="bg-white border-t border-gray-200 py-12 mt-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-500 text-sm">
+        <p>&copy; {new Date().getFullYear()} ProClean Services. All rights reserved.</p>
+      </div>
+    </footer>
+	</body>
+</html>

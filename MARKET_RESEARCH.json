@@ -1,0 +1,19 @@
+{
+  "hero_patterns": {
+    "layout": "Split screen (Text Left, Image Right) or Centered on Mobile",
+    "elements": ["H1 Value Prop", "Trust Badges (5-star)", "Sticky CTA 'Book Now'"],
+    "visuals": "High-contrast, warm lighting, human faces"
+  },
+  "grid_patterns": {
+    "layout": "Responsive Grid (1 col mobile, 3 col desktop)",
+    "card_style": "Card with subtle shadow, hover lift effect",
+    "content": ["Service Icon", "Title", "Starting Price", "Learn More Link"]
+  },
+  "chat_patterns": {
+    "position": "Bottom Right (Fixed)",
+    "style": "Glassmorphism (Blur background), circular avatar",
+    "interaction": "Auto-expand on scroll or delay",
+    "feature": "Direct booking via chat"
+  },
+  "general_vibe": "Clean, Professional, Trustworthy, Blue/White/Accent colors"
+}
