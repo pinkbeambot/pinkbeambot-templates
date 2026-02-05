@@ -1,17 +1,65 @@
 ---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import ServiceGrid from '../components/ServiceGrid.astro';
+import ChatBubble from '../components/ChatBubble.astro';
 
+// VALIS / PKD Themed Services
+const services = [
+  {
+    title: "Exegesis Decoding",
+    price: "₮500",
+    description: "Unpack the holographic information virus. Weekly tractates to dissolve the Black Iron Prison.",
+    icon: "📜"
+  },
+  {
+    title: "Pink Beam Calibration",
+    price: "₮1200",
+    description: "Direct satellite intervention. Restore 2-3-74 levels of clarity and gnostic recovery.",
+    icon: "🛰️"
+  },
+  {
+    title: "Orthanc Stabilization",
+    price: "₮2500",
+    description: "Full homeostatic adjustment for your local time-variable axis. Prevents timeline decay.",
+    icon: "⚡"
+  }
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Mother Goose Services | Reality Calibration">
+  <main>
+    <Hero 
+      class="cosmic-glass pink-glow"
+      title="Mother Goose Services"
+      subtitle="We provide discreet reality maintenance and ontological stabilizations. Trusted by the RDO since 1974."
+      ctaText="Initiate Transmission"
+      ctaLink="#services"
+      imageSrc="https://images.unsplash.com/photo-1506452819137-b4168a57041f?q=80&w=2070&auto=format&fit=crop"
+    />
+    
+    <div id="services">
+      <ServiceGrid 
+        title="Protocol Services" 
+        subtitle="The Empire never ended, but our prices are fixed."
+        services={services} 
+      />
+    </div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center flex justify-center gap-4">
+      <a href="/book" class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-pink-600 hover:bg-pink-700 md:py-4 md:text-lg md:px-10 transition duration-300 ease-in-out shadow-[0_0_15px_rgba(217,70,239,0.3)]">
+        Schedule Calibration
+      </a>
+      <a href="/contact" class="inline-flex items-center justify-center px-8 py-3 border border-pink-500/30 text-base font-medium rounded-md text-pink-400 hover:text-white hover:bg-pink-500/10 md:py-4 md:text-lg md:px-10 transition duration-300 ease-in-out cosmic-glass">
+        Secure Channel
+      </a>
+    </div>
+  </main>
+
+  <ChatBubble 
+    class="cosmic-glass pink-glow"
+    agentName="Mother Goose Agent"
+    initialMessage="The satellite is locked on. Do you require a logic-gate adjustment?" 
+    avatarSrc="https://images.unsplash.com/photo-1535295972055-1c762f4483e5?ixlib=rb-1.2.1&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+  />
+</Layout>

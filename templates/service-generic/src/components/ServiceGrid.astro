@@ -1,0 +1,86 @@
+---
+interface Service {
+  title: string;
+  price: string;
+  description: string;
+  icon: string;
+}
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+  services?: Service[];
+}
+
+const defaultServices = [
+  {
+    title: "Basic Cleaning",
+    price: "$99",
+    description: "Standard cleaning for apartments and small homes. Includes dusting, vacuuming, and bathroom sanitization.",
+    icon: "🧹"
+  },
+  {
+    title: "Deep Clean",
+    price: "$199",
+    description: "Intensive cleaning for a spotless home. Includes baseboards, windows, and detailed kitchen cleaning.",
+    icon: "✨"
+  },
+  {
+    title: "Move-In/Out",
+    price: "$299",
+    description: "Comprehensive cleaning for property turnover. Ensure you get your deposit back.",
+    icon: "📦"
+  }
+];
+
+const { 
+  title = "Our Professional Services", 
+  subtitle = "Choose the plan that fits your needs",
+  services = defaultServices 
+} = Astro.props;
+---
+
+<section class="py-12 bg-gradient-to-br from-blue-50 via-white to-blue-100" id="services">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="lg:text-center">
+      <h2 class="text-base text-blue-600 font-semibold tracking-wide uppercase">Services</h2>
+      <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+        {title}
+      </p>
+      <p class="mt-4 max-w-2xl text-xl text-gray-500 lg:mx-auto">
+        {subtitle}
+      </p>
+    </div>
+
+    <div class="mt-10">
+      <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
+        {services.map((service) => (
+          <div class="group relative bg-white/70 backdrop-blur-xl border border-white/50 p-6 focus-within:ring-2 focus-within:ring-inset focus-within:ring-blue-500 rounded-2xl shadow-sm hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+            <div>
+              <span class="rounded-lg inline-flex p-3 bg-blue-50 text-blue-700 ring-1 ring-blue-100 text-3xl shadow-inner">
+                {service.icon}
+              </span>
+            </div>
+            <div class="mt-8">
+              <h3 class="text-lg font-bold text-gray-900">
+                <a href="#" class="focus:outline-none">
+                  <span class="absolute inset-0" aria-hidden="true"></span>
+                  {service.title}
+                </a>
+              </h3>
+              <p class="mt-2 text-sm text-gray-600">
+                {service.description}
+              </p>
+            </div>
+            <div class="mt-6 flex items-center justify-between pt-4 border-t border-gray-100">
+              <span class="text-2xl font-bold text-blue-600">{service.price}</span>
+              <span class="text-gray-500 group-hover:text-blue-600 font-medium text-sm flex items-center transition-colors">
+                Book Now &rarr;
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
