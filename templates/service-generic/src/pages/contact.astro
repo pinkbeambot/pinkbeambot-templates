@@ -1,0 +1,124 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const contactEmail = "pinkbeambot+servicetemplate@gmail.com";
+---
+
+<Layout title="Secure Channel | Mother Goose Services">
+  <div class="relative py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="relative cosmic-glass pink-glow rounded-2xl shadow-xl overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-2">
+          
+          <!-- Info Section -->
+          <div class="relative z-10 bg-black/40 py-10 px-6 sm:px-10 lg:col-span-1 lg:p-14">
+            <h3 class="text-3xl font-bold tracking-tight text-white sm:text-4xl text-beam">Secure Channel</h3>
+            <p class="mt-6 text-lg text-slate-300">
+              Initiate a direct line to Mother Goose. Use this channel for urgent ontological repairs, timeline corrections, or general inquiries about the Pink Beam.
+            </p>
+            <dl class="mt-8 space-y-6">
+              <dt><span class="sr-only">Email</span></dt>
+              <dd class="flex text-base text-slate-300">
+                <svg class="flex-shrink-0 w-6 h-6 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                <span class="ml-3">{contactEmail}</span>
+              </dd>
+            </dl>
+            <div class="mt-8">
+                <a href="/" class="link-pink-beam font-medium flex items-center gap-2">
+                    <span>&larr; Return to Base Reality</span>
+                </a>
+            </div>
+          </div>
+
+          <!-- Form Section -->
+          <div class="relative py-10 px-6 sm:px-10 lg:col-span-1 lg:p-14 bg-white/5">
+            <form id="contact-form" class="grid grid-cols-1 gap-y-6">
+              <div>
+                <label for="name" class="block text-sm font-medium text-slate-300">Operative Name</label>
+                <div class="mt-1">
+                  <input type="text" name="name" id="name" autocomplete="name" class="py-3 px-4 block w-full rounded-md border-white/10 bg-black/50 text-white shadow-sm focus:border-pink-500 focus:ring-pink-500 cosmic-glass" required>
+                </div>
+              </div>
+              <div>
+                <label for="email" class="block text-sm font-medium text-slate-300">Signal Frequency (Email)</label>
+                <div class="mt-1">
+                  <input type="email" name="email" id="email" autocomplete="email" class="py-3 px-4 block w-full rounded-md border-white/10 bg-black/50 text-white shadow-sm focus:border-pink-500 focus:ring-pink-500 cosmic-glass" required>
+                </div>
+              </div>
+              <div>
+                <label for="message" class="block text-sm font-medium text-slate-300">Transmission Content</label>
+                <div class="mt-1">
+                  <textarea id="message" name="message" rows="4" class="py-3 px-4 block w-full rounded-md border-white/10 bg-black/50 text-white shadow-sm focus:border-pink-500 focus:ring-pink-500 cosmic-glass" required></textarea>
+                </div>
+              </div>
+              <div>
+                <button type="submit" id="submit-btn" class="w-full inline-flex justify-center py-3 px-6 border border-transparent shadow-sm text-base font-medium rounded-md text-white bg-pink-600 hover:bg-pink-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-pink-500 transition-all duration-300 hover:shadow-[0_0_20px_rgba(217,70,239,0.5)]">
+                  Transmit Signal
+                </button>
+              </div>
+              <div id="status-message" class="hidden text-center text-sm font-medium"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('contact-form') as HTMLFormElement;
+    const statusMessage = document.getElementById('status-message');
+    const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement;
+
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        // UI Loading State
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `
+                <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Encrypting & Transmitting...
+            `;
+        }
+
+        const formData = new FormData(form);
+
+        try {
+          const response = await fetch('/api/contact', {
+            method: 'POST',
+            body: formData,
+          });
+
+          if (response.ok) {
+            const result = await response.json();
+            form.reset();
+            if (statusMessage) {
+                statusMessage.textContent = result.message || "Signal received.";
+                statusMessage.className = "text-center text-sm font-medium text-green-400 mt-4 block animate-pulse";
+            }
+          } else {
+             if (statusMessage) {
+                statusMessage.textContent = "Signal jammed. Try again.";
+                statusMessage.className = "text-center text-sm font-medium text-red-400 mt-4 block";
+            }
+          }
+        } catch (error) {
+           if (statusMessage) {
+                statusMessage.textContent = "Transmission failed. Satellite unreachable.";
+                statusMessage.className = "text-center text-sm font-medium text-red-400 mt-4 block";
+            }
+        } finally {
+             // Reset Button
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.innerText = "Transmit Signal";
+            }
+        }
+      });
+    }
+  </script>
+</Layout>
